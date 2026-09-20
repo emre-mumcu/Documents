@@ -55,6 +55,8 @@ From the SDK Tools tab, select the following components to install:
 * Android SDK Command-line Tools (Latest)
 * Android Emulator
 * Android SDK Platform-Tools
+* CMake
+* NDK (Side by side)
 * Google USB Driver
 * Google Web Driver
 * Google Play Services
