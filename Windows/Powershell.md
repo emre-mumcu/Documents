@@ -1,0 +1,1 @@
+Get-Process WiktiView.Web | Stop-Process

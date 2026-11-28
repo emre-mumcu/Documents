@@ -44,6 +44,7 @@ NOTE: If you select token, token must have `repo (Full control of private reposi
 git config --global user.name "user"
 git config --global user.email "user@mail.com"
 git config --global init.defaultBranch main
+git config --global --add safe.directory '*'
 
 # Powershell
 echo "protocol=https`nhost=github.com`nusername=USER`npassword=TOKEN" | git credential-manager store

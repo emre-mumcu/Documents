@@ -1,6 +1,7 @@
 
 
-
+git status --short 
+git diff
 
 
 
