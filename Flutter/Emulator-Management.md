@@ -1,3 +1,4 @@
+
 # Android Emulator içine dosya göndermek:
 
 Adım 1: Android Emulator'ü başlat.
