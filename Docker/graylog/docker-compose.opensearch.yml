@@ -1,0 +1,88 @@
+# Graylog + self-managed OpenSearch + MongoDB (local tests, OpenSearch security is disabled)
+# Secrets are read from .env (see .env.example)
+# docker compose -p graylog -f docker-compose.opensearch.yml up -d
+
+services:
+  # https://hub.docker.com/_/mongo/
+  mongodb:
+    image: "mongo:8.0"
+    restart: "unless-stopped"
+    networks:
+      - graylog
+    volumes:
+      - "mongodb_data:/data/db"
+      - "mongodb_config:/data/configdb"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # https://hub.docker.com/r/opensearchproject/opensearch
+  # Requires vm.max_map_count=262144 on the host
+  opensearch:
+    image: "opensearchproject/opensearch:2.19.9"
+    restart: "unless-stopped"
+    environment:
+      discovery.type: "single-node"
+      bootstrap.memory_lock: "true"
+      action.auto_create_index: "false"
+      plugins.security.disabled: "true"
+      # Skips the demo certificates, so no initial admin password is required
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms1g -Xmx1g"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    ports:
+      - "127.0.0.1:9200:9200/tcp"
+    networks:
+      - graylog
+    volumes:
+      - "opensearch_data:/usr/share/opensearch/data"
+
+  # https://hub.docker.com/r/graylog/graylog
+  graylog:
+    image: "graylog/graylog:7.2"
+    hostname: "server"
+    restart: "unless-stopped"
+    depends_on:
+      mongodb:
+        condition: "service_healthy"
+      opensearch:
+        condition: "service_started"
+    entrypoint: "/usr/bin/tini -- wait-for-it opensearch:9200 -- /docker-entrypoint.sh"
+    environment:
+      GRAYLOG_NODE_ID_FILE: "/usr/share/graylog/data/data/node-id"
+      GRAYLOG_PASSWORD_SECRET: "${GRAYLOG_PASSWORD_SECRET:?Please configure GRAYLOG_PASSWORD_SECRET in the .env file}"
+      GRAYLOG_ROOT_PASSWORD_SHA2: "${GRAYLOG_ROOT_PASSWORD_SHA2:?Please configure GRAYLOG_ROOT_PASSWORD_SHA2 in the .env file}"
+      GRAYLOG_HTTP_BIND_ADDRESS: "0.0.0.0:9000"
+      GRAYLOG_HTTP_EXTERNAL_URI: "http://localhost:9000/"
+      GRAYLOG_MONGODB_URI: "mongodb://mongodb:27017/graylog"
+      GRAYLOG_ELASTICSEARCH_HOSTS: "http://opensearch:9200"
+      GRAYLOG_TELEMETRY_ENABLED: "false"
+    ports:
+      - "127.0.0.1:9000:9000/tcp"   # Web interface and REST API
+      - "127.0.0.1:5044:5044/tcp"   # Beats
+      - "127.0.0.1:5140:5140/tcp"   # Syslog TCP
+      - "127.0.0.1:5140:5140/udp"   # Syslog UDP
+      - "127.0.0.1:12201:12201/tcp" # GELF TCP
+      - "127.0.0.1:12201:12201/udp" # GELF UDP
+    networks:
+      - graylog
+    volumes:
+      - "graylog_data:/usr/share/graylog/data/data"
+
+networks:
+  graylog:
+    driver: "bridge"
+
+volumes:
+  mongodb_data:
+  mongodb_config:
+  opensearch_data:
+  graylog_data:

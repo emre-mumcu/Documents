@@ -1,0 +1,12 @@
+* text=auto
+
+# Scripts that only work with a specific line ending
+Files/yt-dlp/* text eol=lf
+*.sh  text eol=lf
+*.cmd text eol=crlf
+*.reg text eol=crlf
+*.ps1 text eol=crlf
+*.wsb text eol=crlf
+
+*.png binary
+*.PNG binary

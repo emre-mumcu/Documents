@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\Classes\*\shell\ShowSHA256]
+@="SHA256 Hash Hesapla"
+"Icon"="powershell.exe"
+
+[HKEY_CURRENT_USER\Software\Classes\*\shell\ShowSHA256\command]
+@="powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Scripts\\get-file-hash-256.ps1\" \"%1\""

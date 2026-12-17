@@ -1,0 +1,33 @@
+# Secrets and personal configuration
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.key
+*.pem
+key.properties
+secrets.json
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Build output and temporary files
+bin/
+obj/
+node_modules/
+*.log
+*.tmp
+*.bak
+~$*
