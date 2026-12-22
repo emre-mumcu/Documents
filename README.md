@@ -65,6 +65,7 @@ Personal reference notes for software development, system administration and too
 | [Emulator Management](Flutter/Emulator-Management.md) | TR | Creating and running emulators |
 | [Physical Device](Flutter/Physical-Device.md) | EN | USB and wireless debugging |
 | [Creating an App Bundle](Flutter/App-Bundle.md) | EN | Signing and building `.aab` |
+| [Play Store Release](Flutter/Play-Store-Release.md) | TR | Tutorial: JKS signing, Play App Signing, publishing, lost upload key |
 | [Xcode](Flutter/XCode.md) | TR | Running on iPhone with Xcode |
 | [Create a Package](Flutter/Create-Package.md) | EN | Creating and publishing a package |
 | [Packages](Flutter/Packages.md) | EN | Useful packages |

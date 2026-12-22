@@ -171,3 +171,4 @@ Output files:
 
 - [Build and release an Android app](https://docs.flutter.dev/deployment/android)
 - [Sign your app](https://developer.android.com/studio/publish/app-signing)
+- [Play Store Release (TR)](Play-Store-Release.md): step-by-step publishing tutorial
